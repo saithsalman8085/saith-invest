@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -177,8 +176,8 @@ export default function NotificationsBell() {
             className="fixed inset-0 z-40 cursor-default"
           />
 
-          <div className="fixed right-2 top-14 z-50 flex max-h-[calc(100dvh-4.5rem)] w-[min(350px,calc(100vw-16px))] flex-col overflow-hidden rounded-2xl border border-yellow-200 bg-white text-left shadow-2xl sm:right-4 sm:top-16">
-            <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-[#fffaf2] px-4 py-3">
+          <div className="fixed right-2 top-14 z-50 flex max-h-[calc(100dvh-4.5rem)] w-[min(350px,calc(100vw-16px))] flex-col overflow-hidden rounded-2xl border border-blue-100 bg-white text-left shadow-2xl shadow-blue-900/15 sm:right-4 sm:top-16">
+            <div className="flex shrink-0 items-center justify-between border-b border-gray-100 bg-linear-to-r from-blue-50 via-white to-yellow-50 px-4 py-3">
               <div>
                 <h3 className="text-sm font-bold text-gray-900">
                   Notifications
@@ -190,30 +189,30 @@ export default function NotificationsBell() {
 
               {unreadCount > 0 && (
                 <button
-  type="button"
-  onClick={markAllAsRead}
-  className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-blue-600 to-blue-700 px-3 py-1.5 text-[10px] font-bold text-white shadow-sm shadow-blue-500/20 transition-all duration-200 hover:scale-105 hover:from-blue-700 hover:to-blue-800 active:scale-95"
->
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    className="h-3.5 w-3.5"
-  >
-    <path
-      d="M5 12l4 4L19 6"
-      stroke="currentColor"
-      strokeWidth="2.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-  Read All
-</button>
+                  type="button"
+                  onClick={markAllAsRead}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-linear-to-r from-blue-600 to-blue-700 px-3 py-1.5 text-[10px] font-bold text-white shadow-sm shadow-blue-500/20 transition-all duration-200 hover:scale-105 hover:from-blue-700 hover:to-blue-800 active:scale-95"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="h-3.5 w-3.5"
+                  >
+                    <path
+                      d="M5 12l4 4L19 6"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  Read All
+                </button>
               )}
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-gray-50/70 px-2.5 py-2.5">
               {loading && notifications.length === 0 ? (
                 <p className="px-4 py-8 text-center text-xs text-gray-500">
                   Loading notifications...
@@ -229,45 +228,61 @@ export default function NotificationsBell() {
                   </p>
                 </div>
               ) : (
-                notifications.map((notification) => (
-                  <button
-                    key={notification.id}
-                    type="button"
-                    onClick={() =>
-                      !notification.isRead &&
-                      markAsRead(notification.id)
-                    }
-                    className={`block w-full border-b border-gray-100 px-4 py-3 text-left transition hover:bg-yellow-50 ${
-                      notification.isRead
-                        ? "bg-white"
-                        : "bg-yellow-50/70"
-                    }`}
-                  >
-                    <div className="flex items-start gap-2">
-                      <span
-                        className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
+                <div className="space-y-2.5">
+                  {notifications.map((notification) => (
+                    <button
+                      key={notification.id}
+                      type="button"
+                      onClick={() =>
+                        !notification.isRead &&
+                        markAsRead(notification.id)
+                      }
+                      className={`group relative block w-full overflow-hidden rounded-xl border px-3.5 py-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.99] ${
+  notification.isRead
+    ? "border-gray-200 bg-white shadow-sm hover:border-yellow-300"
+    : "border-yellow-200 bg-linear-to-br from-white via-yellow-50/40 to-blue-50/50 shadow-md shadow-blue-100/40 hover:border-yellow-300"
+}`}
+                    >
+                      <div
+                        className={`absolute bottom-0 left-0 top-0 w-1 rounded-l-xl ${
                           notification.isRead
                             ? "bg-gray-300"
-                            : "bg-blue-500"
+                            : "bg-linear-to-b from-blue-500 to-yellow-400"
                         }`}
                       />
 
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold text-yellow-500">
-                          {notification.title}
-                        </p>
+                      <div className="flex items-start gap-2.5 pl-1">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-xs font-bold leading-5 text-yellow-500">
+                              {notification.title}
+                            </p>
 
-                        <p className="mt-1 whitespace-pre-wrap wrap-break-word text-xs leading-5 text-blue-600">
-                          {notification.message}
-                        </p>
+                            {!notification.isRead && (
+                              <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-blue-500 shadow-sm shadow-blue-300" />
+                            )}
+                          </div>
 
-                        <p className="mt-2 text-[10px] text-gray-400">
-                          {formatNotificationDate(notification.createdAt)}
-                        </p>
+                          <p className="mt-1 whitespace-pre-wrap wrap-break-word text-xs leading-5 text-blue-600">
+                            {notification.message}
+                          </p>
+
+                          <div className="mt-2.5 flex items-center justify-between">
+                            <p className="text-[10px] font-medium text-gray-400">
+                              {formatNotificationDate(notification.createdAt)}
+                            </p>
+
+                            {!notification.isRead && (
+                              <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[9px] font-semibold text-blue-600">
+                                NEW
+                              </span>
+                            )}
+                          </div>
+                        </div>
                       </div>
-                    </div>
-                  </button>
-                ))
+                    </button>
+                  ))}
+                </div>
               )}
             </div>
           </div>
