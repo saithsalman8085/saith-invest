@@ -153,6 +153,16 @@
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
+              },
+              "warningShownAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamp-temporal@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
               }
             },
             "relations": {
@@ -201,6 +211,9 @@
                 },
                 "userId": {
                   "column": "userId"
+                },
+                "warningShownAt": {
+                  "column": "warningShownAt"
                 }
               },
               "namespaceId": "public",
@@ -3596,6 +3609,14 @@
                   "codecId": "pg/text@1",
                   "nativeType": "text",
                   "nullable": false
+                },
+                "warningShownAt": {
+                  "codecId": "pg/timestamp-temporal@1",
+                  "nativeType": "timestamp",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "foreignKeys": [
@@ -6429,7 +6450,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "c8d31c4e345289dfb9514e714f809d664d7be1ae3419325e621a072a124e5874"
+    "storageHash": "f71399442be947417043f272a54164ba9b7e71c88e8ea1039c1a9ea6147181a1"
   },
   "execution": {
     "executionHash": "c8ee96b214cfa153ba06615224d80695a0f8e864bb127ae92ac4dbcab398c2e6",

@@ -94,6 +94,8 @@ export default function DashboardPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [showBonusModal, setShowBonusModal] = useState(false);
+  const [finalWarning, setFinalWarning] = useState("");
+const [showFinalWarning, setShowFinalWarning] = useState(false);
 const [bonusCode, setBonusCode] = useState("");
 const [redeeming, setRedeeming] = useState(false);
 
@@ -134,12 +136,51 @@ function dismissWhatsAppPopup() {
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.error || "Unable to load dashboard."
-        );
-      }
+  if (
+    result.code === "ACCOUNT_SUSPENDED"
+  ) {
+    window.location.replace(
+      "/login?reason=suspended"
+    );
+    return;
+  }
+
+  if (
+    result.code === "ACCOUNT_BLOCKED"
+  ) {
+    window.location.replace(
+      "/login?reason=blocked"
+    );
+    return;
+  }
+
+  throw new Error(
+    result.error || "Unable to load dashboard."
+  );
+}
 
       setData(result);
+
+      try {
+  const warningResponse = await fetch(
+    "/api/account/appeal-warning",
+    { cache: "no-store" }
+  );
+
+  if (warningResponse.ok) {
+    const warningData = await warningResponse.json();
+
+    if (
+      typeof warningData.warning === "string" &&
+      warningData.warning.trim()
+    ) {
+      setFinalWarning(warningData.warning);
+      setShowFinalWarning(true);
+    }
+  }
+} catch (warningError) {
+  console.error("APPEAL_WARNING_FETCH_ERROR:", warningError);
+}
 
       const timers: Record<string, number> = {};
 
@@ -173,8 +214,14 @@ function dismissWhatsAppPopup() {
   }
 
   useEffect(() => {
+  loadDashboard();
+
+  const statusCheck = setInterval(() => {
     loadDashboard();
-  }, []);
+  }, 15000);
+
+  return () => clearInterval(statusCheck);
+}, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -278,6 +325,9 @@ function dismissWhatsAppPopup() {
       setBonusCode("");
       setShowBonusModal(false);
 
+      const [finalWarning, setFinalWarning] = useState("");
+const [showFinalWarning, setShowFinalWarning] = useState(false);
+
       await loadDashboard();
     } catch (err) {
       setError(
@@ -294,6 +344,43 @@ function dismissWhatsAppPopup() {
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#fffdf9] pb-24 text-black">
+      {/* One-Time Final Warning Popup */}
+{showFinalWarning && (
+  <div className="fixed inset-0 z-120 flex items-center justify-center bg-black/70 px-4 py-6 backdrop-blur-sm">
+    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-yellow-300 bg-white shadow-2xl">
+      <div className="h-2 bg-linear-to-r from-yellow-400 via-amber-300 to-yellow-500" />
+
+      <div className="p-6 text-center">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-yellow-100 text-3xl">
+          ⚠️
+        </div>
+
+        <h2 className="mt-4 text-xl font-extrabold text-gray-900">
+          Final Account Warning
+        </h2>
+
+        <p className="mt-2 text-sm leading-6 text-gray-500">
+          Your account appeal has been approved and your account has been reactivated.
+          Please read the administrator&apos;s final warning carefully.
+        </p>
+
+        <div className="mt-5 rounded-xl border border-yellow-200 bg-yellow-50 p-4 text-left">
+          <p className="whitespace-pre-wrap wrap-break-word text-sm leading-6 text-gray-800">
+            {finalWarning}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowFinalWarning(false)}
+          className="mt-5 w-full rounded-xl bg-yellow-500 px-5 py-3 text-sm font-bold text-black transition hover:bg-yellow-400"
+        >
+          I Understand
+        </button>
+      </div>
+    </div>
+  </div>
+)}
       {/* WhatsApp Channel Popup */}
       {showWhatsAppPopup && (
         <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/60 px-4 py-6 backdrop-blur-sm">

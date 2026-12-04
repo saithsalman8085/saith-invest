@@ -1,17 +1,31 @@
 
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { db } from "@/lib/prisma";
-import { getCurrentUserId } from "@/lib/session";
+import { verifySession, verifySessionVersion } from "@/lib/auth";
 
 export async function GET() {
   try {
-    const userId = await getCurrentUserId();
+        const cookieStore = await cookies();
+    const token = cookieStore.get("claudeinvest_session")?.value;
 
-    if (!userId) {
+    if (!token) {
       return NextResponse.json(
         { error: "Unauthorized." },
         { status: 401 }
       );
+    }
+
+    const userId = await verifySession(token);
+    const tokenVersion = await verifySessionVersion(token);
+
+    if (!userId || tokenVersion === null) {
+      const response = NextResponse.json(
+        { error: "Unauthorized." },
+        { status: 401 }
+      );
+      response.cookies.delete("claudeinvest_session");
+      return response;
     }
 
     const user = await db.orm.public.User
@@ -19,10 +33,45 @@ export async function GET() {
       .first();
 
     if (!user) {
-      return NextResponse.json(
+      const response = NextResponse.json(
         { error: "User not found." },
         { status: 404 }
       );
+      response.cookies.delete("claudeinvest_session");
+      return response;
+    }
+
+    if (String(user.status) === "SUSPENDED") {
+      const response = NextResponse.json(
+        {
+          error: "Your account has been suspended. Please contact support.",
+          code: "ACCOUNT_SUSPENDED",
+        },
+        { status: 403 }
+      );
+      response.cookies.delete("claudeinvest_session");
+      return response;
+    }
+
+    if (String(user.status) !== "ACTIVE") {
+      const response = NextResponse.json(
+        {
+          error: "Your account access has been blocked.",
+          code: "ACCOUNT_BLOCKED",
+        },
+        { status: 403 }
+      );
+      response.cookies.delete("claudeinvest_session");
+      return response;
+    }
+
+    if (Number(user.sessionVersion ?? 0) !== tokenVersion) {
+      const response = NextResponse.json(
+        { error: "Your session has expired. Please login again." },
+        { status: 401 }
+      );
+      response.cookies.delete("claudeinvest_session");
+      return response;
     }
 
     const transactions = await db.orm.public.Transaction

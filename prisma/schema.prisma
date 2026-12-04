@@ -617,6 +617,7 @@ model AccountAppeal {
   message     String
   status      AppealStatus @default(PENDING)
   adminNote   String?
+  warningShownAt DateTime?
 
   reviewedById String?
   createdAt    DateTime    @default(now())

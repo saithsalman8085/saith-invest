@@ -1,0 +1,1572 @@
+[
+  {
+    "id": "createNativeEnumType.BonusCodeStatus",
+    "label": "Create enum type \"BonusCodeStatus\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "BonusCodeStatus"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"BonusCodeStatus\"",
+        "sql": "CREATE TYPE \"public\".\"BonusCodeStatus\" AS ENUM ('ACTIVE', 'INACTIVE', 'EXPIRED', 'COMPLETED')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.BonusCodeType",
+    "label": "Create enum type \"BonusCodeType\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "BonusCodeType"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"BonusCodeType\"",
+        "sql": "CREATE TYPE \"public\".\"BonusCodeType\" AS ENUM ('ALL_USERS', 'SINGLE_USER')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "createNativeEnumType.PlanCategory",
+    "label": "Create enum type \"PlanCategory\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "type",
+        "name": "PlanCategory"
+      }
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "create enum type \"PlanCategory\"",
+        "sql": "CREATE TYPE \"public\".\"PlanCategory\" AS ENUM ('NORMAL', 'PREMIUM', 'LIMITED_TIME')",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.AdminPushSubscription",
+    "label": "Create table \"AdminPushSubscription\"",
+    "summary": "Creates table \"AdminPushSubscription\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "AdminPushSubscription"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"AdminPushSubscription\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminPushSubscription\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"AdminPushSubscription\"",
+        "sql": "CREATE TABLE \"public\".\"AdminPushSubscription\" (\n  \"adminId\" text NOT NULL,\n  \"auth\" text NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"endpoint\" text NOT NULL,\n  \"id\" text NOT NULL,\n  \"p256dh\" text NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"AdminPushSubscription\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminPushSubscription\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.Notification",
+    "label": "Create table \"Notification\"",
+    "summary": "Creates table \"Notification\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "Notification"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"Notification\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Notification\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"Notification\"",
+        "sql": "CREATE TABLE \"public\".\"Notification\" (\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"isRead\" bool DEFAULT false NOT NULL,\n  \"message\" text NOT NULL,\n  \"title\" text NOT NULL,\n  \"type\" text DEFAULT 'GENERAL' NOT NULL,\n  \"userId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"Notification\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Notification\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.UserBonusClaim",
+    "label": "Create table \"UserBonusClaim\"",
+    "summary": "Creates table \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"UserBonusClaim\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"UserBonusClaim\"",
+        "sql": "CREATE TABLE \"public\".\"UserBonusClaim\" (\n  \"amountUSD\" numeric(18,2) NOT NULL,\n  \"bonusCodeId\" text NOT NULL,\n  \"claimedAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"id\" text NOT NULL,\n  \"transactionId\" text,\n  \"userId\" text NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"UserBonusClaim\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "table.UserBonusCode",
+    "label": "Create table \"UserBonusCode\"",
+    "summary": "Creates table \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"UserBonusCode\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"UserBonusCode\"",
+        "sql": "CREATE TABLE \"public\".\"UserBonusCode\" (\n  \"assignedUserId\" text,\n  \"claimCount\" int4 DEFAULT 0 NOT NULL,\n  \"code\" text NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"createdById\" text,\n  \"distributedAmount\" numeric(18,2) DEFAULT '0'::numeric(18,2) NOT NULL,\n  \"expiresAt\" timestamp(3),\n  \"id\" text NOT NULL,\n  \"maxClaims\" int4 NOT NULL,\n  \"poolAmount\" numeric(18,2) NOT NULL,\n  \"status\" \"BonusCodeStatus\" DEFAULT 'ACTIVE'::\"BonusCodeStatus\" NOT NULL,\n  \"type\" \"BonusCodeType\" NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"UserBonusCode\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Deposit.screenshotUrl",
+    "label": "Add column \"screenshotUrl\" to \"Deposit\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "screenshotUrl",
+        "table": "Deposit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"screenshotUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Deposit",
+          "screenshotUrl"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"screenshotUrl\"",
+        "sql": "ALTER TABLE \"public\".\"Deposit\" ADD COLUMN \"screenshotUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"screenshotUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Deposit",
+          "screenshotUrl"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.InvestmentPlan.category",
+    "label": "Add column \"category\" to \"InvestmentPlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "category",
+        "table": "InvestmentPlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"category\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "category"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"category\"",
+        "sql": "ALTER TABLE \"public\".\"InvestmentPlan\" ADD COLUMN \"category\" \"PlanCategory\" DEFAULT 'NORMAL'::\"PlanCategory\" NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"category\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "category"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.InvestmentPlan.expiresAt",
+    "label": "Add column \"expiresAt\" to \"InvestmentPlan\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "expiresAt",
+        "table": "InvestmentPlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"expiresAt\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "expiresAt"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"expiresAt\"",
+        "sql": "ALTER TABLE \"public\".\"InvestmentPlan\" ADD COLUMN \"expiresAt\" timestamp(3)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"expiresAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "expiresAt"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.User.sessionVersion",
+    "label": "Add column \"sessionVersion\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "sessionVersion",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"sessionVersion\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "sessionVersion"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"sessionVersion\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"sessionVersion\" int4 DEFAULT 0 NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"sessionVersion\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "sessionVersion"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Withdrawal.accountNumber",
+    "label": "Add column \"accountNumber\" to \"Withdrawal\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "accountNumber",
+        "table": "Withdrawal"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"accountNumber\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Withdrawal",
+          "accountNumber"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"accountNumber\"",
+        "sql": "ALTER TABLE \"public\".\"Withdrawal\" ADD COLUMN \"accountNumber\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"accountNumber\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Withdrawal",
+          "accountNumber"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Withdrawal.paymentMethod",
+    "label": "Add column \"paymentMethod\" to \"Withdrawal\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "paymentMethod",
+        "table": "Withdrawal"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"paymentMethod\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Withdrawal",
+          "paymentMethod"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"paymentMethod\"",
+        "sql": "ALTER TABLE \"public\".\"Withdrawal\" ADD COLUMN \"paymentMethod\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"paymentMethod\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Withdrawal",
+          "paymentMethod"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.WithdrawalProfile.accountNumber",
+    "label": "Add column \"accountNumber\" to \"WithdrawalProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "accountNumber",
+        "table": "WithdrawalProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"accountNumber\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "WithdrawalProfile",
+          "accountNumber"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"accountNumber\"",
+        "sql": "ALTER TABLE \"public\".\"WithdrawalProfile\" ADD COLUMN \"accountNumber\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"accountNumber\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "WithdrawalProfile",
+          "accountNumber"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.WithdrawalProfile.paymentMethod",
+    "label": "Add column \"paymentMethod\" to \"WithdrawalProfile\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "paymentMethod",
+        "table": "WithdrawalProfile"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"paymentMethod\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "WithdrawalProfile",
+          "paymentMethod"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"paymentMethod\"",
+        "sql": "ALTER TABLE \"public\".\"WithdrawalProfile\" ADD COLUMN \"paymentMethod\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"paymentMethod\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "WithdrawalProfile",
+          "paymentMethod"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "alterNullability.dropNotNull.Deposit.transactionId",
+    "label": "Drop NOT NULL on \"Deposit\".\"transactionId\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "transactionId",
+        "table": "Deposit"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"transactionId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Deposit",
+          "transactionId"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop NOT NULL on \"transactionId\"",
+        "sql": "ALTER TABLE \"public\".\"Deposit\" ALTER COLUMN \"transactionId\" DROP NOT NULL"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"transactionId\" is nullable",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"is_nullable\" = $4)) AS \"result\"",
+        "params": [
+          "public",
+          "Deposit",
+          "transactionId",
+          "YES"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setDefault.InvestmentPlan.dailyEarning",
+    "label": "Set default on \"InvestmentPlan\".\"dailyEarning\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "dailyEarning",
+        "table": "InvestmentPlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"dailyEarning\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "dailyEarning"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"dailyEarning\"",
+        "sql": "ALTER TABLE \"public\".\"InvestmentPlan\" ALTER COLUMN \"dailyEarning\" SET DEFAULT '0'"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"dailyEarning\" has a default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "dailyEarning"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setDefault.InvestmentPlan.depositAmount",
+    "label": "Set default on \"InvestmentPlan\".\"depositAmount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "depositAmount",
+        "table": "InvestmentPlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"depositAmount\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "depositAmount"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"depositAmount\"",
+        "sql": "ALTER TABLE \"public\".\"InvestmentPlan\" ALTER COLUMN \"depositAmount\" SET DEFAULT '0'"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"depositAmount\" has a default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "depositAmount"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setDefault.InvestmentPlan.profitAmount",
+    "label": "Set default on \"InvestmentPlan\".\"profitAmount\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "profitAmount",
+        "table": "InvestmentPlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"profitAmount\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "profitAmount"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"profitAmount\"",
+        "sql": "ALTER TABLE \"public\".\"InvestmentPlan\" ALTER COLUMN \"profitAmount\" SET DEFAULT '0'"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"profitAmount\" has a default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "profitAmount"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setDefault.InvestmentPlan.totalReturn",
+    "label": "Set default on \"InvestmentPlan\".\"totalReturn\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "totalReturn",
+        "table": "InvestmentPlan"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"totalReturn\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "totalReturn"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"totalReturn\"",
+        "sql": "ALTER TABLE \"public\".\"InvestmentPlan\" ALTER COLUMN \"totalReturn\" SET DEFAULT '0'"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"totalReturn\" has a default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "InvestmentPlan",
+          "totalReturn"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "setDefault.PlatformSettings.withdrawalFeePercent",
+    "label": "Set default on \"PlatformSettings\".\"withdrawalFeePercent\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "withdrawalFeePercent",
+        "table": "PlatformSettings"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"withdrawalFeePercent\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "PlatformSettings",
+          "withdrawalFeePercent"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "set default on \"withdrawalFeePercent\"",
+        "sql": "ALTER TABLE \"public\".\"PlatformSettings\" ALTER COLUMN \"withdrawalFeePercent\" SET DEFAULT '8'"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"withdrawalFeePercent\" has a default",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3 AND \"column_default\" IS NOT NULL)) AS \"result\"",
+        "params": [
+          "public",
+          "PlatformSettings",
+          "withdrawalFeePercent"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminPushSubscription.AdminPushSubscription_adminId_idx",
+    "label": "Create index \"AdminPushSubscription_adminId_idx\" on \"AdminPushSubscription\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminPushSubscription_adminId_idx",
+        "table": "AdminPushSubscription"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminPushSubscription_adminId_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminPushSubscription_adminId_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminPushSubscription_adminId_idx\"",
+        "sql": "CREATE INDEX \"AdminPushSubscription_adminId_idx\" ON \"public\".\"AdminPushSubscription\" (\"adminId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminPushSubscription_adminId_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminPushSubscription_adminId_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.AdminPushSubscription.AdminPushSubscription_endpoint_key",
+    "label": "Create index \"AdminPushSubscription_endpoint_key\" on \"AdminPushSubscription\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "AdminPushSubscription_endpoint_key",
+        "table": "AdminPushSubscription"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"AdminPushSubscription_endpoint_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminPushSubscription_endpoint_key\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"AdminPushSubscription_endpoint_key\"",
+        "sql": "CREATE UNIQUE INDEX \"AdminPushSubscription_endpoint_key\" ON \"public\".\"AdminPushSubscription\" (\"endpoint\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"AdminPushSubscription_endpoint_key\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"AdminPushSubscription_endpoint_key\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Notification.Notification_userId_createdAt_idx",
+    "label": "Create index \"Notification_userId_createdAt_idx\" on \"Notification\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Notification_userId_createdAt_idx",
+        "table": "Notification"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Notification_userId_createdAt_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Notification_userId_createdAt_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Notification_userId_createdAt_idx\"",
+        "sql": "CREATE INDEX \"Notification_userId_createdAt_idx\" ON \"public\".\"Notification\" (\"userId\", \"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Notification_userId_createdAt_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Notification_userId_createdAt_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Notification.Notification_userId_isRead_idx",
+    "label": "Create index \"Notification_userId_isRead_idx\" on \"Notification\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Notification_userId_isRead_idx",
+        "table": "Notification"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Notification_userId_isRead_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Notification_userId_isRead_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Notification_userId_isRead_idx\"",
+        "sql": "CREATE INDEX \"Notification_userId_isRead_idx\" ON \"public\".\"Notification\" (\"userId\", \"isRead\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Notification_userId_isRead_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Notification_userId_isRead_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusClaim.UserBonusClaim_bonusCodeId_userId_key",
+    "label": "Create index \"UserBonusClaim_bonusCodeId_userId_key\" on \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusClaim_bonusCodeId_userId_key",
+        "table": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusClaim_bonusCodeId_userId_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_bonusCodeId_userId_key\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusClaim_bonusCodeId_userId_key\"",
+        "sql": "CREATE UNIQUE INDEX \"UserBonusClaim_bonusCodeId_userId_key\" ON \"public\".\"UserBonusClaim\" (\"bonusCodeId\", \"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusClaim_bonusCodeId_userId_key\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_bonusCodeId_userId_key\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusClaim.UserBonusClaim_claimedAt_idx",
+    "label": "Create index \"UserBonusClaim_claimedAt_idx\" on \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusClaim_claimedAt_idx",
+        "table": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusClaim_claimedAt_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_claimedAt_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusClaim_claimedAt_idx\"",
+        "sql": "CREATE INDEX \"UserBonusClaim_claimedAt_idx\" ON \"public\".\"UserBonusClaim\" (\"claimedAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusClaim_claimedAt_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_claimedAt_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusClaim.UserBonusClaim_transactionId_key",
+    "label": "Create index \"UserBonusClaim_transactionId_key\" on \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusClaim_transactionId_key",
+        "table": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusClaim_transactionId_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_transactionId_key\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusClaim_transactionId_key\"",
+        "sql": "CREATE UNIQUE INDEX \"UserBonusClaim_transactionId_key\" ON \"public\".\"UserBonusClaim\" (\"transactionId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusClaim_transactionId_key\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_transactionId_key\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusClaim.UserBonusClaim_userId_idx",
+    "label": "Create index \"UserBonusClaim_userId_idx\" on \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusClaim_userId_idx",
+        "table": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusClaim_userId_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_userId_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusClaim_userId_idx\"",
+        "sql": "CREATE INDEX \"UserBonusClaim_userId_idx\" ON \"public\".\"UserBonusClaim\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusClaim_userId_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusClaim_userId_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusCode.UserBonusCode_assignedUserId_idx",
+    "label": "Create index \"UserBonusCode_assignedUserId_idx\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusCode_assignedUserId_idx",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusCode_assignedUserId_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_assignedUserId_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusCode_assignedUserId_idx\"",
+        "sql": "CREATE INDEX \"UserBonusCode_assignedUserId_idx\" ON \"public\".\"UserBonusCode\" (\"assignedUserId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusCode_assignedUserId_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_assignedUserId_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusCode.UserBonusCode_code_key",
+    "label": "Create index \"UserBonusCode_code_key\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusCode_code_key",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusCode_code_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_code_key\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusCode_code_key\"",
+        "sql": "CREATE UNIQUE INDEX \"UserBonusCode_code_key\" ON \"public\".\"UserBonusCode\" (\"code\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusCode_code_key\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_code_key\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusCode.UserBonusCode_createdAt_idx",
+    "label": "Create index \"UserBonusCode_createdAt_idx\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusCode_createdAt_idx",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusCode_createdAt_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_createdAt_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusCode_createdAt_idx\"",
+        "sql": "CREATE INDEX \"UserBonusCode_createdAt_idx\" ON \"public\".\"UserBonusCode\" (\"createdAt\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusCode_createdAt_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_createdAt_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusCode.UserBonusCode_status_idx",
+    "label": "Create index \"UserBonusCode_status_idx\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusCode_status_idx",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusCode_status_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_status_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusCode_status_idx\"",
+        "sql": "CREATE INDEX \"UserBonusCode_status_idx\" ON \"public\".\"UserBonusCode\" (\"status\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusCode_status_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_status_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.UserBonusCode.UserBonusCode_type_idx",
+    "label": "Create index \"UserBonusCode_type_idx\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "UserBonusCode_type_idx",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"UserBonusCode_type_idx\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_type_idx\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"UserBonusCode_type_idx\"",
+        "sql": "CREATE INDEX \"UserBonusCode_type_idx\" ON \"public\".\"UserBonusCode\" (\"type\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"UserBonusCode_type_idx\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"UserBonusCode_type_idx\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.AdminPushSubscription.AdminPushSubscription_adminId_fkey",
+    "label": "Add foreign key \"AdminPushSubscription_adminId_fkey\" on \"AdminPushSubscription\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "AdminPushSubscription_adminId_fkey",
+        "table": "AdminPushSubscription"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"AdminPushSubscription_adminId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminPushSubscription_adminId_fkey",
+          "public",
+          "\"public\".\"AdminPushSubscription\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"AdminPushSubscription_adminId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"AdminPushSubscription\"\nADD CONSTRAINT \"AdminPushSubscription_adminId_fkey\"\nFOREIGN KEY (\"adminId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"AdminPushSubscription_adminId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "AdminPushSubscription_adminId_fkey",
+          "public",
+          "\"public\".\"AdminPushSubscription\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.Notification.Notification_userId_fkey",
+    "label": "Add foreign key \"Notification_userId_fkey\" on \"Notification\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "Notification_userId_fkey",
+        "table": "Notification"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"Notification_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Notification_userId_fkey",
+          "public",
+          "\"public\".\"Notification\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"Notification_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"Notification\"\nADD CONSTRAINT \"Notification_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE CASCADE\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"Notification_userId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Notification_userId_fkey",
+          "public",
+          "\"public\".\"Notification\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.UserBonusClaim.UserBonusClaim_bonusCodeId_fkey",
+    "label": "Add foreign key \"UserBonusClaim_bonusCodeId_fkey\" on \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserBonusClaim_bonusCodeId_fkey",
+        "table": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"UserBonusClaim_bonusCodeId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusClaim_bonusCodeId_fkey",
+          "public",
+          "\"public\".\"UserBonusClaim\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"UserBonusClaim_bonusCodeId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserBonusClaim\"\nADD CONSTRAINT \"UserBonusClaim_bonusCodeId_fkey\"\nFOREIGN KEY (\"bonusCodeId\")\nREFERENCES \"public\".\"UserBonusCode\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"UserBonusClaim_bonusCodeId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusClaim_bonusCodeId_fkey",
+          "public",
+          "\"public\".\"UserBonusClaim\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.UserBonusClaim.UserBonusClaim_userId_fkey",
+    "label": "Add foreign key \"UserBonusClaim_userId_fkey\" on \"UserBonusClaim\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserBonusClaim_userId_fkey",
+        "table": "UserBonusClaim"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"UserBonusClaim_userId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusClaim_userId_fkey",
+          "public",
+          "\"public\".\"UserBonusClaim\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"UserBonusClaim_userId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserBonusClaim\"\nADD CONSTRAINT \"UserBonusClaim_userId_fkey\"\nFOREIGN KEY (\"userId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"UserBonusClaim_userId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusClaim_userId_fkey",
+          "public",
+          "\"public\".\"UserBonusClaim\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.UserBonusCode.UserBonusCode_assignedUserId_fkey",
+    "label": "Add foreign key \"UserBonusCode_assignedUserId_fkey\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserBonusCode_assignedUserId_fkey",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"UserBonusCode_assignedUserId_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusCode_assignedUserId_fkey",
+          "public",
+          "\"public\".\"UserBonusCode\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"UserBonusCode_assignedUserId_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserBonusCode\"\nADD CONSTRAINT \"UserBonusCode_assignedUserId_fkey\"\nFOREIGN KEY (\"assignedUserId\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE RESTRICT\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"UserBonusCode_assignedUserId_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusCode_assignedUserId_fkey",
+          "public",
+          "\"public\".\"UserBonusCode\""
+        ]
+      }
+    ]
+  },
+  {
+    "id": "foreignKey.UserBonusCode.UserBonusCode_createdById_fkey",
+    "label": "Add foreign key \"UserBonusCode_createdById_fkey\" on \"UserBonusCode\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "foreignKey",
+        "name": "UserBonusCode_createdById_fkey",
+        "table": "UserBonusCode"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure FK \"UserBonusCode_createdById_fkey\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusCode_createdById_fkey",
+          "public",
+          "\"public\".\"UserBonusCode\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add FK \"UserBonusCode_createdById_fkey\"",
+        "sql": "ALTER TABLE \"public\".\"UserBonusCode\"\nADD CONSTRAINT \"UserBonusCode_createdById_fkey\"\nFOREIGN KEY (\"createdById\")\nREFERENCES \"public\".\"User\" (\"id\")\nON DELETE SET NULL\nON UPDATE CASCADE"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify FK \"UserBonusCode_createdById_fkey\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "UserBonusCode_createdById_fkey",
+          "public",
+          "\"public\".\"UserBonusCode\""
+        ]
+      }
+    ]
+  }
+]

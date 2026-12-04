@@ -34,7 +34,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'c8d31c4e345289dfb9514e714f809d664d7be1ae3419325e621a072a124e5874'>;
+  StorageHashBase<'f71399442be947417043f272a54164ba9b7e71c88e8ea1039c1a9ea6147181a1'>;
 export type ExecutionHash =
   ExecutionHashBase<'c8ee96b214cfa153ba06615224d80695a0f8e864bb127ae92ac4dbcab398c2e6'>;
 export type ProfileHash =
@@ -260,6 +260,7 @@ export type FieldOutputTypes = {
       readonly status: 'PENDING' | 'APPROVED' | 'REJECTED';
       readonly updatedAt: CodecTypes['pg/timestamp-temporal@1']['output'];
       readonly userId: CodecTypes['pg/text@1']['output'];
+      readonly warningShownAt: CodecTypes['pg/timestamp-temporal@1']['output'] | null;
     };
     readonly ActiveUserReward: {
       readonly activeUserCount: CodecTypes['pg/int4@1']['output'];
@@ -529,6 +530,7 @@ export type FieldInputTypes = {
       readonly status: 'PENDING' | 'APPROVED' | 'REJECTED';
       readonly updatedAt: CodecTypes['pg/timestamp-temporal@1']['input'];
       readonly userId: CodecTypes['pg/text@1']['input'];
+      readonly warningShownAt: CodecTypes['pg/timestamp-temporal@1']['input'] | null;
     };
     readonly ActiveUserReward: {
       readonly activeUserCount: CodecTypes['pg/int4@1']['input'];
@@ -798,6 +800,7 @@ export type StorageColumnTypes = {
       readonly status: 'PENDING' | 'APPROVED' | 'REJECTED';
       readonly updatedAt: CodecTypes['pg/timestamp-temporal@1']['output'];
       readonly userId: CodecTypes['pg/text@1']['output'];
+      readonly warningShownAt: CodecTypes['pg/timestamp-temporal@1']['output'] | null;
     };
     readonly ActiveUserReward: {
       readonly activeUserCount: CodecTypes['pg/int4@1']['output'];
@@ -1067,6 +1070,7 @@ export type StorageColumnInputTypes = {
       readonly status: 'PENDING' | 'APPROVED' | 'REJECTED';
       readonly updatedAt: CodecTypes['pg/timestamp-temporal@1']['input'];
       readonly userId: CodecTypes['pg/text@1']['input'];
+      readonly warningShownAt: CodecTypes['pg/timestamp-temporal@1']['input'] | null;
     };
     readonly ActiveUserReward: {
       readonly activeUserCount: CodecTypes['pg/int4@1']['input'];
@@ -1336,6 +1340,7 @@ export namespace Models {
     status: 'PENDING' | 'APPROVED' | 'REJECTED';
     updatedAt: CodecTypes['pg/timestamp-temporal@1']['output'];
     userId: CodecTypes['pg/text@1']['output'];
+    warningShownAt: CodecTypes['pg/timestamp-temporal@1']['output'] | null;
     user: public_User;
     readonly [RelationKeys]?: 'user';
   };
@@ -1769,6 +1774,12 @@ type ContractBase = Omit<
                   readonly nativeType: 'text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                };
+                readonly warningShownAt: {
+                  readonly nativeType: 'timestamp';
+                  readonly codecId: 'pg/timestamp-temporal@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
                 };
               };
               primaryKey: { readonly columns: readonly ['id'] };
@@ -4004,6 +4015,14 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly warningShownAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamp-temporal@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
             };
             readonly relations: {
               readonly user: {
@@ -4029,6 +4048,7 @@ type ContractBase = Omit<
                 readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
                 readonly userId: { readonly column: 'userId' };
+                readonly warningShownAt: { readonly column: 'warningShownAt' };
               };
             };
           };

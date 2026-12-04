@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 
 export default function LoginPage() {
   const [contact, setContact] = useState("");
@@ -17,6 +17,16 @@ export default function LoginPage() {
   const [appealLoading, setAppealLoading] = useState(false);
   const [appealError, setAppealError] = useState("");
   const [appealSuccess, setAppealSuccess] = useState("");
+
+  useEffect(() => {
+  const reason = new URLSearchParams(window.location.search).get("reason");
+
+  if (reason === "suspended") {
+    setError("Your account has been suspended. Please contact support or submit an appeal.");
+  } else if (reason === "blocked") {
+    setError("Your account access has been blocked. Please contact support.");
+  }
+}, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

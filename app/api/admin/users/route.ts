@@ -296,13 +296,13 @@ export async function PATCH(request: NextRequest) {
       }
 
       const updatedUser =
-        await db.orm.public.User
-          .where((user) => user.id.eq(userId))
-          .update({
-            fullName,
-            email,
-            phone,
-          } as any);
+  await db.orm.public.User
+    .where((user) => user.id.eq(userId))
+    .update({
+      fullName,
+      email,
+      phone,
+    } as any);
 
       await db.orm.public.AuditLog.create({
         action: "ADMIN_ADJUSTMENT",
@@ -717,11 +717,13 @@ export async function PATCH(request: NextRequest) {
     }
 
     const updatedUser =
-      await db.orm.public.User
-        .where((user) => user.id.eq(userId))
-        .update({
-          status: newStatus,
-        } as any);
+  await db.orm.public.User
+    .where((user) => user.id.eq(userId))
+    .update({
+      status: newStatus,
+      sessionVersion:
+        Number(targetUser.sessionVersion ?? 0) + 1,
+    } as any);
 
     await db.orm.public.AuditLog.create({
       action: auditAction,

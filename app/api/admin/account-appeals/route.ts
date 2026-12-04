@@ -16,7 +16,6 @@ export async function GET() {
     }
 
     const appeals = await db.orm.public.AccountAppeal.all();
-
     const users = await db.orm.public.User.all();
 
     const result = appeals.map((appeal) => {
@@ -75,6 +74,21 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
+    // A final warning is mandatory when approving an appeal.
+    if (decision === "APPROVED" && !adminNote) {
+      return NextResponse.json(
+        { error: "Please write a final warning before approving this appeal." },
+        { status: 400 }
+      );
+    }
+
+    if (adminNote.length > 1000) {
+      return NextResponse.json(
+        { error: "The warning cannot exceed 1000 characters." },
+        { status: 400 }
+      );
+    }
+
     const appeal = await db.orm.public.AccountAppeal
       .where((item) => item.id.eq(appealId))
       .first();
@@ -104,14 +118,20 @@ export async function PATCH(request: NextRequest) {
       );
     }
 
-    if (decision === "APPROVED" && String(user.status) !== "SUSPENDED") {
+    if (
+      decision === "APPROVED" &&
+      String(user.status) !== "SUSPENDED"
+    ) {
       return NextResponse.json(
-        { error: "Only suspended accounts can be reactivated through an appeal." },
+        {
+          error:
+            "Only suspended accounts can be reactivated through an appeal.",
+        },
         { status: 400 }
       );
     }
 
-    // Update the appeal review status.
+    // Save the appeal decision and the admin's final warning.
     await db.orm.public.AccountAppeal
       .where((item) => item.id.eq(appealId))
       .update({
@@ -121,12 +141,13 @@ export async function PATCH(request: NextRequest) {
         reviewedAt: Temporal.Now.plainDateTimeISO(),
       } as any);
 
-    // Reactivate the user only when the appeal is approved.
+    // Reactivate the user and invalidate the previous session.
     if (decision === "APPROVED") {
       await db.orm.public.User
         .where((item) => item.id.eq(user.id))
         .update({
           status: "ACTIVE",
+          sessionVersion: Number(user.sessionVersion ?? 0) + 1,
         } as any);
     }
 
