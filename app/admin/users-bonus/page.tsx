@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type BonusMode = "ALL_USERS" | "SINGLE_USER";
 
@@ -843,10 +844,10 @@ const activeCodes = codes.filter(
 
                             <td className="px-3 py-3 text-gray-400">
                               {claim.createdAt
-                                ? new Date(claim.createdAt).toLocaleString()
-                                : claim.claimedAt
-                                  ? new Date(claim.claimedAt).toLocaleString()
-                                  : "—"}
+  ? formatPakistanDateTime(claim.createdAt)
+  : claim.claimedAt
+    ? formatPakistanDateTime(claim.claimedAt)
+    : "—"}
                             </td>
                           </tr>
                         ))}

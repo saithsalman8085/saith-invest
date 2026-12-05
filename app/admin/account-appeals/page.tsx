@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type Appeal = {
   id: string;
@@ -306,7 +307,7 @@ export default function AccountAppealsPage() {
 
                   <div className="mt-4 text-xs text-gray-500">
                     Submitted:{" "}
-                    {new Date(appeal.createdAt).toLocaleString()}
+                    {formatPakistanDateTime(appeal.createdAt)}
                   </div>
 
                   {appeal.adminNote && (

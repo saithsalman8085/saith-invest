@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type KycProfile = {
   userId: string;
@@ -290,9 +291,7 @@ export default function AdminKycPage() {
                           </td>
 
                           <td className="px-5 py-5 text-xs text-slate-500">
-                            {new Date(
-                              profile.updatedAt
-                            ).toLocaleString()}
+                            {formatPakistanDateTime(profile.updatedAt)}
                           </td>
 
                           <td className="px-5 py-5">

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import BottomNav from "@/components/BottomNav";
 import MainNav from "@/components/MainNav";
+import { formatPakistanDate } from "@/lib/date";
 
 type UserProfile = {
   publicUserId: string;
@@ -65,12 +66,8 @@ export default function ProfilePage() {
   }
 
   const joinedDate = user?.createdAt
-    ? new Date(user.createdAt).toLocaleDateString("en-US", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      })
-    : "—";
+  ? formatPakistanDate(user.createdAt)
+  : "—";
 
   if (loading) {
     return (

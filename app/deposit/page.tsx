@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import BottomNav from "@/components/BottomNav";
 import Image from "next/image";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type DepositSettings = {
   paymentMethod: string;
@@ -195,15 +196,12 @@ export default function DepositPage() {
   }
 
   function formatDate(value: string) {
-    try {
-      return new Date(value).toLocaleString("en-PK", {
-        dateStyle: "medium",
-        timeStyle: "short",
-      });
-    } catch {
-      return value;
-    }
+  try {
+    return formatPakistanDateTime(value);
+  } catch {
+    return value;
   }
+}
 
   function statusClass(status: string) {
     switch (status.toUpperCase()) {

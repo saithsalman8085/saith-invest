@@ -166,6 +166,22 @@ export async function PATCH(request: NextRequest) {
       },
     } as any);
 
+        try {
+      await db.orm.public.Notification.create({
+        userId,
+        title: "KYC Unlocked",
+        message:
+          "Your withdrawal KYC details have been unlocked by the administrator. You can now use your withdrawal details.",
+        type: "KYC_UNLOCKED",
+        isRead: false,
+      } as any);
+    } catch (notificationError) {
+      console.error(
+        "KYC_NOTIFICATION_ERROR:",
+        notificationError
+      );
+    }
+
     return NextResponse.json({
       success: true,
       message: "KYC profile unlocked successfully.",

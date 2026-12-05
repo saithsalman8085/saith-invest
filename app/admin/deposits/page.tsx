@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type DepositStatus = "PENDING" | "APPROVED" | "REJECTED";
 
@@ -484,7 +485,7 @@ function formatDate(value: string | null | undefined) {
   if (!value) return "—";
 
   try {
-    return new Date(value).toLocaleString();
+    return formatPakistanDateTime(value);
   } catch {
     return "—";
   }

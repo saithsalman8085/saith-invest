@@ -451,6 +451,18 @@ export async function PATCH(request: NextRequest) {
         },
       } as any);
 
+            try {
+        await db.orm.public.Notification.create({
+          userId,
+          title: "Bonus Received",
+          message: `Congratulations! You have received a bonus of $${bonusAmount.toFixed(2)} from CloudInvest.`,
+          type: "BONUS_SENT",
+          isRead: false,
+        } as any);
+      } catch (notificationError) {
+        console.error("BONUS_NOTIFICATION_ERROR:", notificationError);
+      }
+
       return NextResponse.json({
         success: true,
         message: "Bonus sent successfully.",
@@ -738,6 +750,35 @@ export async function PATCH(request: NextRequest) {
         action,
       },
     } as any);
+
+        try {
+      const notificationTitle =
+        action === "SUSPEND"
+          ? "Account Suspended"
+          : action === "BLOCK"
+          ? "Account Blocked"
+          : "Account Reactivated";
+
+      const notificationMessage =
+        action === "SUSPEND"
+          ? "Your CloudInvest account has been suspended by the administrator."
+          : action === "BLOCK"
+          ? "Your CloudInvest account has been blocked by the administrator."
+          : "Good news! Your CloudInvest account has been reactivated. You can now access your account.";
+
+      await db.orm.public.Notification.create({
+        userId,
+        title: notificationTitle,
+        message: notificationMessage,
+        type: "ACCOUNT_STATUS",
+        isRead: false,
+      } as any);
+    } catch (notificationError) {
+      console.error(
+        "ACCOUNT_STATUS_NOTIFICATION_ERROR:",
+        notificationError
+      );
+    }
 
     return NextResponse.json({
       success: true,

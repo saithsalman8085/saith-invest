@@ -216,10 +216,25 @@ export async function POST(request: NextRequest) {
       },
     );
 
-    if ("error" in result) {
+        if ("error" in result) {
       return NextResponse.json(
         { error: result.error },
         { status: result.status }
+      );
+    }
+
+    try {
+      await db.orm.public.Notification.create({
+        userId,
+        title: "Bonus Code Redeemed",
+        message: `Congratulations! You successfully redeemed a bonus code and received $${result.bonusAmount.toFixed(2)} in your wallet.`,
+        type: "BONUS_CLAIMED",
+        isRead: false,
+      } as any);
+    } catch (notificationError) {
+      console.error(
+        "BONUS_CLAIM_NOTIFICATION_ERROR:",
+        notificationError
       );
     }
 

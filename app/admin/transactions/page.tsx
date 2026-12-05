@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type Transaction = {
   id: string;
@@ -55,10 +56,7 @@ function formatType(type: string) {
 }
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleString("en-PK", {
-    dateStyle: "medium",
-    timeStyle: "short",
-  });
+  return formatPakistanDateTime(date);
 }
 
 export default function TransactionsPage() {

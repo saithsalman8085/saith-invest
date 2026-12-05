@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type PlanStatus = "PUBLISHED" | "DRAFT";
 type PlanCategory = "NORMAL" | "PREMIUM" | "LIMITED_TIME";
@@ -752,8 +753,8 @@ export default function AdminPlansPage() {
                         </p>
                         <p className="mt-1 text-slate-300">
                           {plan.expiresAt
-                            ? new Date(plan.expiresAt).toLocaleString()
-                            : "No expiry set"}
+  ? formatPakistanDateTime(plan.expiresAt)
+  : "No expiry set"}
                         </p>
                       </div>
                     )}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import BottomNav from "@/components/BottomNav";
 import MainNav from "@/components/MainNav";
+import { formatPakistanDateTime } from "@/lib/date";
 
 const filters = [
   "All",
@@ -376,8 +377,6 @@ function TransactionRow({
     .toLowerCase()
     .replace(/\b\w/g, (letter) => letter.toUpperCase());
 
-  const date = new Date(transaction.createdAt);
-
   return (
     <div className="px-5 py-4 sm:px-6">
       <div className="flex items-start justify-between gap-4">
@@ -400,7 +399,7 @@ function TransactionRow({
             <p className="mt-1 text-[10px] text-slate-600">
               {typeLabel}
               {" · "}
-              {date.toLocaleString()}
+              {formatPakistanDateTime(transaction.createdAt)}
             </p>
 
             {transaction.referenceId && (

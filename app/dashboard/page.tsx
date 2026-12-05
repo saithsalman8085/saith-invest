@@ -7,6 +7,7 @@ import Image from "next/image";
 import BottomNav from "@/components/BottomNav";
 import MainNav from "@/components/MainNav";
 import NotificationsBell from "@/components/NotificationsBell";
+import { formatPakistanDate } from "@/lib/date";
 
 type Investment = {
   id: string;
@@ -48,7 +49,7 @@ function formatMoney(value: number) {
 }
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString();
+  return formatPakistanDate(date);
 }
 
 function formatRemaining(seconds: number) {

@@ -3,6 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type WithdrawalStatus =
   | "PENDING"
@@ -198,19 +199,12 @@ export default function AdminWithdrawalsPage() {
   ).length;
 
   function formatDate(value: string) {
-    try {
-      return new Date(value).toLocaleString(
-        "en-PK",
-        {
-          dateStyle: "medium",
-          timeStyle: "short",
-        }
-      );
-    } catch {
-      return value;
-    }
+  try {
+    return formatPakistanDateTime(value);
+  } catch {
+    return value;
   }
-
+}
   return (
     <main className="min-h-screen bg-slate-950 text-white">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">

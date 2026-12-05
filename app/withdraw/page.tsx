@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import BottomNav from "@/components/BottomNav";
 import MainNav from "@/components/MainNav";
+import { formatPakistanDateTime } from "@/lib/date";
 
 type KycProfile = {
   id: string;
@@ -414,13 +415,12 @@ export default function WithdrawPage() {
 }
 
   function formatDate(date: string) {
-    try {
-      return new Date(date).toLocaleString();
-    } catch {
-      return date;
-    }
+  try {
+    return formatPakistanDateTime(date);
+  } catch {
+    return date;
   }
-
+}
   return (
     <main className="min-h-screen overflow-x-hidden bg-[#fffdf9] pb-24 text-black">
       <section className="px-3 py-4 sm:px-5 sm:py-6">

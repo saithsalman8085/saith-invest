@@ -1,5 +1,6 @@
 "use client";
 
+import { formatPakistanDate } from "@/lib/date";
 import { useEffect, useMemo, useState } from "react";
 
 type User = {
@@ -594,7 +595,7 @@ export default function AdminUsersPage() {
                         <td className="px-5 py-5 text-sm text-slate-300">{user.role}</td>
                         <td className="px-5 py-5"><StatusBadge status={user.status} /></td>
                         <td className="px-5 py-5"><div className="font-mono text-xs text-slate-300">{user.referralCode}</div></td>
-                        <td className="px-5 py-5 text-xs text-slate-500">{new Date(user.createdAt).toLocaleDateString()}</td>
+                        <td className="px-5 py-5 text-xs text-slate-500">{formatPakistanDate(user.createdAt)}</td>
                         <td className="px-5 py-5">
                           <ActionButtons user={user} loading={loading} onStatusChange={onStatusChange}
                             onResetPassword={onResetPassword} onEdit={onEdit} onBonus={onBonus} onDelete={onDelete} />
