@@ -1,4 +1,3 @@
-
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -17,9 +16,38 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.cloudinvest.site"),
+
   title: "CloudInvest | Digital Finance Platform",
+
   description:
-    "Explore the CloudInvest platform, view available plans, and learn about its features and services.",
+    "Welcome to CloudInvest. Explore our digital finance platform, available plans and services.",
+
+  openGraph: {
+    title: "CloudInvest | Digital Finance Platform",
+    description:
+      "Explore CloudInvest and discover our digital finance platform.",
+    url: "https://www.cloudinvest.site",
+    siteName: "CloudInvest",
+    type: "website",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "CloudInvest",
+        type: "image/png",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "CloudInvest | Digital Finance Platform",
+    description:
+      "Explore CloudInvest and discover our digital finance platform.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({
