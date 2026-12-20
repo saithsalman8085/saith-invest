@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.cloudinvest.site"),
+  metadataBase: new URL("https://cloudinvest.site"),
 
   title: "CloudInvest | Digital Finance Platform",
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     title: "CloudInvest | Digital Finance Platform",
     description:
       "Explore CloudInvest and discover our digital finance platform.",
-    url: "https://www.cloudinvest.site",
+    url: "https://cloudinvest.site",
     siteName: "CloudInvest",
     type: "website",
     images: [
