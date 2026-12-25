@@ -23,6 +23,12 @@ export const metadata: Metadata = {
   description:
     "Welcome to CloudInvest. Explore our digital finance platform, available plans and services.",
 
+      icons: {
+    icon: "/cloudinvest-logo.svg",
+    shortcut: "/cloudinvest-logo.svg",
+    apple: "/cloudinvest-logo.svg",
+  },
+
   openGraph: {
     title: "CloudInvest | Digital Finance Platform",
     description:
