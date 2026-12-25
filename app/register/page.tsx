@@ -3,10 +3,8 @@
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
-  const router = useRouter();
   const [fullName, setFullName] = useState("");
   const [contact, setContact] = useState("");
   const [password, setPassword] = useState("");
@@ -16,6 +14,20 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+
+  function handleGoogleRegister() {
+    const params = new URLSearchParams({
+      mode: "register",
+    });
+
+    const cleanReferral = referralCode.trim().toUpperCase();
+
+    if (cleanReferral) {
+      params.set("referralCode", cleanReferral);
+    }
+
+    window.location.href = `/api/auth/google?${params.toString()}`;
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,9 +80,7 @@ export default function RegisterPage() {
         return;
       }
 
-      
       window.location.replace("/dashboard");
-
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
@@ -88,8 +98,7 @@ export default function RegisterPage() {
 
       <div className="relative flex min-h-screen items-center justify-center px-4 py-4 sm:py-6">
         <div className="w-full max-w-md">
-
-          {/* BRAND - UNCHANGED */}
+          {/* BRAND */}
           <div className="mb-6 text-center sm:mb-8">
             <Link
               href="/"
@@ -117,8 +126,7 @@ export default function RegisterPage() {
 
           {/* REGISTER CARD */}
           <div className="overflow-hidden rounded-2xl border border-yellow-200 bg-white shadow-[0_10px_40px_rgba(234,179,8,0.10)] sm:rounded-3xl">
-
-            {/* CARD HEADER - UNCHANGED */}
+            {/* CARD HEADER */}
             <div className="border-b border-yellow-200 bg-linear-to-r from-yellow-100 via-yellow-50 to-orange-50 px-5 py-4 sm:px-7">
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-yellow-700">
                 Registration
@@ -135,7 +143,6 @@ export default function RegisterPage() {
 
             <div className="p-4 sm:p-6">
               <form onSubmit={handleSubmit} className="space-y-3">
-
                 {/* FULL NAME */}
                 <div>
                   <label className="mb-1.5 block text-sm font-semibold text-gray-700">
@@ -164,8 +171,6 @@ export default function RegisterPage() {
                     autoComplete="username"
                     className="w-full rounded-xl border-2 border-yellow-100 bg-[#fffdf9] px-4 py-3 text-sm text-black outline-none transition focus:border-yellow-400 focus:bg-white focus:ring-4 focus:ring-yellow-100"
                   />
-
-                  
                 </div>
 
                 {/* PASSWORD */}
@@ -256,16 +261,44 @@ export default function RegisterPage() {
               {/* DIVIDER */}
               <div className="my-4 flex items-center gap-3">
                 <div className="h-px flex-1 bg-yellow-100" />
-
-                <span className="text-xs font-medium text-gray-400">
-                  OR
-                </span>
-
+                <span className="text-xs font-medium text-gray-400">OR</span>
                 <div className="h-px flex-1 bg-yellow-100" />
               </div>
 
+              {/* GOOGLE REGISTER */}
+              <button
+                type="button"
+                onClick={handleGoogleRegister}
+                className="flex w-full items-center justify-center gap-3 rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-50 hover:shadow-md"
+              >
+                <svg
+                  viewBox="0 0 48 48"
+                  className="h-5 w-5"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#EA4335"
+                    d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+                  />
+                  <path
+                    fill="#4285F4"
+                    d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.76 7.18l7.73 6C44.42 37.99 46.98 31.7 46.98 24.55z"
+                  />
+                  <path
+                    fill="#FBBC05"
+                    d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19z"
+                  />
+                  <path
+                    fill="#34A853"
+                    d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.15 1.45-4.92 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+                  />
+                </svg>
+
+                Continue with Google
+              </button>
+
               {/* LOGIN */}
-              <p className="text-center text-sm text-gray-500">
+              <p className="mt-4 text-center text-sm text-gray-500">
                 Already have an account?{" "}
                 <Link
                   href="/login"
@@ -280,10 +313,10 @@ export default function RegisterPage() {
           {/* FOOTER */}
           <p className="mt-3 text-center text-[10px] text-gray-400 sm:text-xs">
             <span className="font-bold">
-  <span className="text-black">Cloud</span>
-  <span className="text-yellow-600">Invest</span>
-</span>
-{" "}© 2025
+              <span className="text-black">Cloud</span>
+              <span className="text-yellow-600">Invest</span>
+            </span>{" "}
+            © 2025
           </p>
         </div>
       </div>

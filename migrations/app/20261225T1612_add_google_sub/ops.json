@@ -1,0 +1,83 @@
+[
+  {
+    "id": "column.public.User.googleSub",
+    "label": "Add column \"googleSub\" to \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "googleSub",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"googleSub\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "googleSub"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"googleSub\"",
+        "sql": "ALTER TABLE \"public\".\"User\" ADD COLUMN \"googleSub\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"googleSub\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "User",
+          "googleSub"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.User.User_googleSub_key",
+    "label": "Create index \"User_googleSub_key\" on \"User\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "User_googleSub_key",
+        "table": "User"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"User_googleSub_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"User_googleSub_key\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"User_googleSub_key\"",
+        "sql": "CREATE UNIQUE INDEX \"User_googleSub_key\" ON \"public\".\"User\" (\"googleSub\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"User_googleSub_key\" exists",
+        "sql": "SELECT (to_regclass($1)) IS NOT NULL AS \"result\"",
+        "params": [
+          "\"public\".\"User_googleSub_key\""
+        ]
+      }
+    ]
+  }
+]

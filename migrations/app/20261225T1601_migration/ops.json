@@ -1,0 +1,44 @@
+[
+  {
+    "id": "column.public.AccountAppeal.warningShownAt",
+    "label": "Add column \"warningShownAt\" to \"AccountAppeal\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "warningShownAt",
+        "table": "AccountAppeal"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"warningShownAt\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AccountAppeal",
+          "warningShownAt"
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"warningShownAt\"",
+        "sql": "ALTER TABLE \"public\".\"AccountAppeal\" ADD COLUMN \"warningShownAt\" timestamp(3)"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"warningShownAt\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "AccountAppeal",
+          "warningShownAt"
+        ]
+      }
+    ]
+  }
+]

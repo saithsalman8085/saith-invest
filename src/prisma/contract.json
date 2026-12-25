@@ -2239,6 +2239,13 @@
                   "kind": "scalar"
                 }
               },
+              "googleSub": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
               "id": {
                 "nullable": false,
                 "type": {
@@ -2610,6 +2617,9 @@
                 },
                 "fullName": {
                   "column": "fullName"
+                },
+                "googleSub": {
+                  "column": "googleSub"
                 },
                 "id": {
                   "column": "id"
@@ -5513,6 +5523,11 @@
                   "nativeType": "text",
                   "nullable": false
                 },
+                "googleSub": {
+                  "codecId": "pg/text@1",
+                  "nativeType": "text",
+                  "nullable": true
+                },
                 "id": {
                   "codecId": "pg/text@1",
                   "nativeType": "text",
@@ -5632,6 +5647,13 @@
                     "email"
                   ],
                   "name": "User_email_key",
+                  "unique": true
+                },
+                {
+                  "columns": [
+                    "googleSub"
+                  ],
+                  "name": "User_googleSub_key",
                   "unique": true
                 },
                 {
@@ -6450,7 +6472,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "f71399442be947417043f272a54164ba9b7e71c88e8ea1039c1a9ea6147181a1"
+    "storageHash": "6d4787db4301ea2e66b251144f5827e2e50d6f8aa1ad608d0de3d421b8e13a0e"
   },
   "execution": {
     "executionHash": "c8ee96b214cfa153ba06615224d80695a0f8e864bb127ae92ac4dbcab398c2e6",
