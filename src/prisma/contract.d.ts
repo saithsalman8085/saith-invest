@@ -34,7 +34,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'6d4787db4301ea2e66b251144f5827e2e50d6f8aa1ad608d0de3d421b8e13a0e'>;
+  StorageHashBase<'64295f35fea303bf39d8c6800e323059e655749ba33f40807322e9c5e6aa8e4e'>;
 export type ExecutionHash =
   ExecutionHashBase<'c8ee96b214cfa153ba06615224d80695a0f8e864bb127ae92ac4dbcab398c2e6'>;
 export type ProfileHash =
@@ -300,7 +300,8 @@ export type FieldOutputTypes = {
         | 'PLAN_DELETE'
         | 'PLAN_PUBLISH'
         | 'PLAN_UNPUBLISH'
-        | 'SETTINGS_UPDATE';
+        | 'SETTINGS_UPDATE'
+        | 'ADMIN_NOTIFICATION_SEND';
       readonly adminId: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamp-temporal@1']['output'];
       readonly description: CodecTypes['pg/text@1']['output'] | null;
@@ -571,7 +572,8 @@ export type FieldInputTypes = {
         | 'PLAN_DELETE'
         | 'PLAN_PUBLISH'
         | 'PLAN_UNPUBLISH'
-        | 'SETTINGS_UPDATE';
+        | 'SETTINGS_UPDATE'
+        | 'ADMIN_NOTIFICATION_SEND';
       readonly adminId: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamp-temporal@1']['input'];
       readonly description: CodecTypes['pg/text@1']['input'] | null;
@@ -842,7 +844,8 @@ export type StorageColumnTypes = {
         | 'PLAN_DELETE'
         | 'PLAN_PUBLISH'
         | 'PLAN_UNPUBLISH'
-        | 'SETTINGS_UPDATE';
+        | 'SETTINGS_UPDATE'
+        | 'ADMIN_NOTIFICATION_SEND';
       readonly adminId: CodecTypes['pg/text@1']['output'] | null;
       readonly createdAt: CodecTypes['pg/timestamp-temporal@1']['output'];
       readonly description: CodecTypes['pg/text@1']['output'] | null;
@@ -1113,7 +1116,8 @@ export type StorageColumnInputTypes = {
         | 'PLAN_DELETE'
         | 'PLAN_PUBLISH'
         | 'PLAN_UNPUBLISH'
-        | 'SETTINGS_UPDATE';
+        | 'SETTINGS_UPDATE'
+        | 'ADMIN_NOTIFICATION_SEND';
       readonly adminId: CodecTypes['pg/text@1']['input'] | null;
       readonly createdAt: CodecTypes['pg/timestamp-temporal@1']['input'];
       readonly description: CodecTypes['pg/text@1']['input'] | null;
@@ -1390,7 +1394,8 @@ export namespace Models {
       | 'PLAN_DELETE'
       | 'PLAN_PUBLISH'
       | 'PLAN_UNPUBLISH'
-      | 'SETTINGS_UPDATE';
+      | 'SETTINGS_UPDATE'
+      | 'ADMIN_NOTIFICATION_SEND';
     adminId: CodecTypes['pg/text@1']['output'] | null;
     createdAt: CodecTypes['pg/timestamp-temporal@1']['output'];
     description: CodecTypes['pg/text@1']['output'] | null;
@@ -3838,6 +3843,7 @@ type ContractBase = Omit<
                 'PLAN_PUBLISH',
                 'PLAN_UNPUBLISH',
                 'SETTINGS_UPDATE',
+                'ADMIN_NOTIFICATION_SEND',
               ];
             };
             readonly BonusCodeStatus: {

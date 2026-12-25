@@ -309,9 +309,6 @@ export default function AdminWithdrawalsPage() {
                 <table className="w-full min-w-275 text-left text-sm">
                   <thead className="border-b border-slate-800 bg-slate-950">
                     <tr>
-                      <th className="px-5 py-4">
-                        Withdrawal
-                      </th>
 
                       <th className="px-5 py-4">
                         User
@@ -350,19 +347,6 @@ export default function AdminWithdrawalsPage() {
                           key={withdrawal.id}
                           className="border-b border-slate-800 last:border-0"
                         >
-                          <td className="px-5 py-4">
-                            <p className="font-semibold text-cyan-400">
-                              {withdrawal.id}
-                            </p>
-
-                            <p className="mt-1 text-xs text-slate-500">
-                              Fee{" "}
-                              {Number(
-                                withdrawal.feePercent
-                              ).toFixed(2)}
-                              %
-                            </p>
-                          </td>
 
                           <td className="px-5 py-4">
                             <p className="font-medium">
@@ -451,10 +435,22 @@ export default function AdminWithdrawalsPage() {
                           </td>
 
                           <td className="px-5 py-4">
-                            <StatusBadge
-                              status={withdrawal.status}
-                            />
-                          </td>
+  <StatusBadge
+    status={withdrawal.status}
+  />
+
+  {withdrawal.status === "REJECTED" && (
+    <div className="mt-2 max-w-55 rounded-lg border border-red-500/20 bg-red-500/10 p-2">
+      <p className="text-[10px] font-bold uppercase text-red-400">
+        Rejection Reason
+      </p>
+
+      <p className="mt-1 whitespace-normal wrap-break-word text-xs text-red-200">
+        {withdrawal.rejectionReason || "No reason provided"}
+      </p>
+    </div>
+  )}
+</td>
 
                           <td className="px-5 py-4">
                             {withdrawal.status === "PENDING" ? (
@@ -518,9 +514,6 @@ export default function AdminWithdrawalsPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <p className="font-semibold text-cyan-400">
-                          {withdrawal.id}
-                        </p>
 
                         <p className="mt-1 text-xs text-slate-500">
                           {formatDate(

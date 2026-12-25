@@ -3422,7 +3422,8 @@
                 "PLAN_DELETE",
                 "PLAN_PUBLISH",
                 "PLAN_UNPUBLISH",
-                "SETTINGS_UPDATE"
+                "SETTINGS_UPDATE",
+                "ADMIN_NOTIFICATION_SEND"
               ],
               "typeName": "AuditAction"
             },
@@ -6357,7 +6358,8 @@
                 "PLAN_DELETE",
                 "PLAN_PUBLISH",
                 "PLAN_UNPUBLISH",
-                "SETTINGS_UPDATE"
+                "SETTINGS_UPDATE",
+                "ADMIN_NOTIFICATION_SEND"
               ]
             },
             "BonusCodeStatus": {
@@ -6472,7 +6474,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "6d4787db4301ea2e66b251144f5827e2e50d6f8aa1ad608d0de3d421b8e13a0e"
+    "storageHash": "64295f35fea303bf39d8c6800e323059e655749ba33f40807322e9c5e6aa8e4e"
   },
   "execution": {
     "executionHash": "c8ee96b214cfa153ba06615224d80695a0f8e864bb127ae92ac4dbcab398c2e6",

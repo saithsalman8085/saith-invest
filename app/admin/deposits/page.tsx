@@ -271,8 +271,19 @@ export default function AdminDepositsPage() {
                           </td>
 
                           <td className="px-5 py-4">
-                            <StatusBadge status={deposit.status} />
-                          </td>
+  <StatusBadge status={deposit.status} />
+
+  {deposit.status === "REJECTED" && (
+    <div className="mt-2 max-w-55 rounded-lg border border-red-500/20 bg-red-500/10 p-2">
+      <p className="text-[10px] font-bold uppercase text-red-400">
+        Rejection Reason
+      </p>
+      <p className="mt-1 whitespace-normal wrap-break-word text-xs text-red-200">
+        {deposit.rejectionReason || "No reason provided"}
+      </p>
+    </div>
+  )}
+</td>
 
                           <td className="px-5 py-4">
                             {deposit.status === "PENDING" ? (

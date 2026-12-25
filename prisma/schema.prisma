@@ -99,6 +99,7 @@ enum AuditAction {
   PLAN_PUBLISH
   PLAN_UNPUBLISH
   SETTINGS_UPDATE
+  ADMIN_NOTIFICATION_SEND
 }
 
 enum BonusCodeType {

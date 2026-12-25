@@ -88,22 +88,110 @@ export async function POST(request: NextRequest) {
       } as any);
     }
 
+    let historySaved = false;
+
+    try {
+      await db.orm.public.AuditLog.create({
+        action: "ADMIN_NOTIFICATION_SEND",
+        adminId: admin.id,
+        targetUserId:
+          targetType === "SINGLE" ? recipients[0].id : null,
+        description:
+          targetType === "ALL"
+            ? "Notification sent to All Users"
+            : `Notification sent to User ${publicUserId}`,
+        metadata: {
+          targetType,
+          recipientLabel:
+            targetType === "ALL" ? "All Users" : "Single User",
+          publicUserId:
+            targetType === "SINGLE" ? publicUserId : null,
+          recipientName:
+            targetType === "SINGLE"
+              ? recipients[0].fullName
+              : null,
+          title,
+          message,
+          sentCount: recipients.length,
+        },
+      } as any);
+
+      historySaved = true;
+    } catch (historyError) {
+      console.error("NOTIFICATION_HISTORY_SAVE_ERROR:", historyError);
+    }
+
     return NextResponse.json({
       success: true,
       message: "Notification sent successfully.",
       sentCount: recipients.length,
+      historySaved,
     });
   } catch (error) {
-  console.error("ADMIN_NOTIFICATION_ERROR:", error);
+    console.error("ADMIN_NOTIFICATION_ERROR:", error);
 
-  console.error(
-    "ERROR DETAILS:",
-    error instanceof Error ? error.stack : String(error)
-  );
+    console.error(
+      "ERROR DETAILS:",
+      error instanceof Error ? error.stack : String(error)
+    );
 
-  return NextResponse.json(
-    { error: error instanceof Error ? error.message : "Unable to send notification." },
-    { status: 500 }
-  );
+    return NextResponse.json(
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Unable to send notification.",
+      },
+      { status: 500 }
+    );
+  }
 }
+
+export async function GET() {
+  try {
+    const admin = await requireAdmin();
+
+    if (!admin) {
+      return NextResponse.json(
+        { error: "Admin access required." },
+        { status: 403 }
+      );
+    }
+
+    const logs = await db.orm.public.AuditLog.all();
+
+    const history = logs
+      .filter(
+        (log) =>
+          String(log.action) === "ADMIN_NOTIFICATION_SEND"
+      )
+      .sort((a, b) =>
+  b.createdAt.toString().localeCompare(a.createdAt.toString())
+)
+      .slice(0, 100)
+      .map((log) => {
+        const metadata = (log.metadata || {}) as any;
+
+        return {
+          id: log.id,
+          targetType: metadata.targetType || "SINGLE",
+          recipientLabel: metadata.recipientLabel || "Single User",
+          publicUserId: metadata.publicUserId || null,
+          recipientName: metadata.recipientName || null,
+          title: metadata.title || "",
+          message: metadata.message || "",
+          sentCount: metadata.sentCount || 0,
+          createdAt: log.createdAt,
+        };
+      });
+
+    return NextResponse.json({ history });
+  } catch (error) {
+    console.error("ADMIN_NOTIFICATION_HISTORY_ERROR:", error);
+
+    return NextResponse.json(
+      { error: "Unable to load notification history." },
+      { status: 500 }
+    );
+  }
 }
